@@ -1,0 +1,291 @@
+{
+  "generated_from": "Uploaded evaluation workbooks, 2026-08-15",
+  "total_videos": 197,
+  "models": {
+    "LVP": {
+      "label": "LVP",
+      "slug": "lvp",
+      "videos": 68,
+      "human": {
+        "task": 0.7985074626865671,
+        "contact": 0.8364179104477613,
+        "geometry": 0.7014925373134329,
+        "penetration": 0.9359701492537313,
+        "success_count": 40,
+        "failure_count": 4,
+        "partial_count": 23,
+        "incomplete_annotations": 1,
+        "error_prevalence": {
+          "incomplete_task": 0.22058823529411764,
+          "wrong_goal": 0.17647058823529413,
+          "no_contact_motion": 0.014705882352941176,
+          "lost_wrong_contact": 0.35294117647058826,
+          "sticking": 0.11764705882352941,
+          "robot_deformation": 0.7058823529411765,
+          "object_deformation": 0.23529411764705882,
+          "object_duplication_disappear": 0.08823529411764706,
+          "spatial_inconsistency": 0.14705882352941177,
+          "penetration_robot_object": 0.10294117647058823,
+          "penetration_robot_environment": 0.0,
+          "penetration_object_environment": 0.08823529411764706
+        }
+      },
+      "robowm": {
+        "available": 68,
+        "success_rate": 0.14705882352941177,
+        "components": {
+          "contact": {
+            "available": 30,
+            "pass_rate": 0.5333333333333333
+          },
+          "pick": {
+            "available": 30,
+            "pass_rate": 0.3333333333333333
+          },
+          "in_trash": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "above_drawer": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "in_drawer": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "close_drawer": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "place": {
+            "available": 10,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "pai": {
+        "background_consistency": 0.9340314678117341,
+        "imaging_quality": 0.7617653160507367,
+        "motion_smoothness": 0.9929041338606688,
+        "subject_consistency": 0.9602944832477791
+      },
+      "pdi": {
+        "score": 0.5055852941176471,
+        "grade_counts": {
+          "B": 48,
+          "F": 8,
+          "A": 7,
+          "C": 5
+        },
+        "ra_pass_rate": 0.5,
+        "scale_component": 0.8552176470588235,
+        "trajectory_component": 0.34749264705882354,
+        "epsilon_rigidity": 0.12250588235294116,
+        "vp_component": 0.24100147058823532,
+        "ra_ground_rmse": 0.058091176470588236,
+        "ra_scale_jump": 0.5668073529411766,
+        "ra_reproj_err": 0.0,
+        "ra_math_pass_rate": 0.5
+      },
+      "rbench": {
+        "physical": 4.764705882352941,
+        "task_adherence": 3.661764705882353,
+        "robot_stability": 11.132352941176471,
+        "motion_amplitude": 0.21092036377419443,
+        "motion_smoothness": 0.9453781512605043,
+        "videocon_physics": 0.06538099401137408
+      }
+    },
+    "Cosmos2.5": {
+      "label": "Cosmos 2.5",
+      "slug": "cosmos2.5",
+      "videos": 61,
+      "human": {
+        "task": 0.6557377049180327,
+        "contact": 0.7604918032786887,
+        "geometry": 0.6721311475409836,
+        "penetration": 0.9349180327868852,
+        "success_count": 19,
+        "failure_count": 32,
+        "partial_count": 10,
+        "incomplete_annotations": 0,
+        "error_prevalence": {
+          "incomplete_task": 0.4098360655737705,
+          "wrong_goal": 0.2786885245901639,
+          "no_contact_motion": 0.3114754098360656,
+          "lost_wrong_contact": 0.21311475409836064,
+          "sticking": 0.19672131147540983,
+          "robot_deformation": 0.639344262295082,
+          "object_deformation": 0.3114754098360656,
+          "object_duplication_disappear": 0.08196721311475409,
+          "spatial_inconsistency": 0.2786885245901639,
+          "penetration_robot_object": 0.04918032786885246,
+          "penetration_robot_environment": 0.03278688524590164,
+          "penetration_object_environment": 0.11475409836065574
+        }
+      },
+      "robowm": {
+        "available": 61,
+        "success_rate": 0.09836065573770492,
+        "components": {
+          "contact": {
+            "available": 25,
+            "pass_rate": 0.88
+          },
+          "pick": {
+            "available": 25,
+            "pass_rate": 0.2
+          },
+          "in_trash": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "above_drawer": {
+            "available": 5,
+            "pass_rate": 0.0
+          },
+          "in_drawer": {
+            "available": 5,
+            "pass_rate": 0.0
+          },
+          "close_drawer": {
+            "available": 5,
+            "pass_rate": 0.0
+          },
+          "place": {
+            "available": 10,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "pai": {
+        "background_consistency": 0.9289639528020314,
+        "imaging_quality": 0.7485482143090765,
+        "motion_smoothness": 0.9937476092039033,
+        "subject_consistency": 0.9454466324413748
+      },
+      "pdi": {
+        "score": 0.8822344262295082,
+        "grade_counts": {
+          "A": 6,
+          "F": 10,
+          "B": 33,
+          "C": 12
+        },
+        "ra_pass_rate": 0.7377049180327869,
+        "scale_component": 1.7155409836065574,
+        "trajectory_component": 0.27534426229508197,
+        "epsilon_rigidity": 0.42940327868852457,
+        "vp_component": 0.3005229508196722,
+        "ra_ground_rmse": 0.06022950819672131,
+        "ra_scale_jump": 0.4083213114754098,
+        "ra_reproj_err": 0.0,
+        "ra_math_pass_rate": 0.7377049180327869
+      },
+      "rbench": {
+        "physical": 4.688524590163935,
+        "task_adherence": 3.9508196721311477,
+        "robot_stability": 8.508196721311476,
+        "motion_amplitude": 0.1584154745777611,
+        "motion_smoothness": 0.9413008989952406,
+        "videocon_physics": 0.08067847079918032
+      }
+    },
+    "Cosmos3 seed101": {
+      "label": "Cosmos 3 \u00b7 seed101",
+      "slug": "cosmos3-seed101",
+      "videos": 68,
+      "human": {
+        "task": 0.664179104477612,
+        "contact": 0.8517910447761194,
+        "geometry": 0.6604477611940298,
+        "penetration": 0.9556716417910448,
+        "success_count": 20,
+        "failure_count": 39,
+        "partial_count": 8,
+        "incomplete_annotations": 1,
+        "error_prevalence": {
+          "incomplete_task": 0.23529411764705882,
+          "wrong_goal": 0.4264705882352941,
+          "no_contact_motion": 0.11764705882352941,
+          "lost_wrong_contact": 0.3235294117647059,
+          "sticking": 0.0,
+          "robot_deformation": 0.6470588235294118,
+          "object_deformation": 0.4117647058823529,
+          "object_duplication_disappear": 0.14705882352941177,
+          "spatial_inconsistency": 0.1323529411764706,
+          "penetration_robot_object": 0.04411764705882353,
+          "penetration_robot_environment": 0.029411764705882353,
+          "penetration_object_environment": 0.058823529411764705
+        }
+      },
+      "robowm": {
+        "available": 68,
+        "success_rate": 0.1323529411764706,
+        "components": {
+          "contact": {
+            "available": 30,
+            "pass_rate": 0.7666666666666667
+          },
+          "pick": {
+            "available": 30,
+            "pass_rate": 0.3
+          },
+          "in_trash": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "above_drawer": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "in_drawer": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "close_drawer": {
+            "available": 10,
+            "pass_rate": 0.0
+          },
+          "place": {
+            "available": 10,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "pai": {
+        "background_consistency": 0.9376088931354624,
+        "imaging_quality": 0.7530067382287726,
+        "motion_smoothness": 0.9936813325553518,
+        "subject_consistency": 0.9601283574264696
+      },
+      "pdi": {
+        "score": 0.4349279411764706,
+        "grade_counts": {
+          "B": 38,
+          "A": 8,
+          "F": 6,
+          "C": 16
+        },
+        "ra_pass_rate": 0.6764705882352942,
+        "scale_component": 0.5122823529411765,
+        "trajectory_component": 0.3571970588235294,
+        "epsilon_rigidity": 0.43567794117647063,
+        "vp_component": 0.29191323529411767,
+        "ra_ground_rmse": 0.06291911764705882,
+        "ra_scale_jump": 0.4774426470588235,
+        "ra_reproj_err": 0.0,
+        "ra_math_pass_rate": 0.6764705882352942
+      },
+      "rbench": {
+        "physical": 4.75,
+        "task_adherence": 3.764705882352941,
+        "robot_stability": 13.294117647058824,
+        "motion_amplitude": 0.20678157852414777,
+        "motion_smoothness": 0.9926859632741987,
+        "videocon_physics": null
+      }
+    }
+  }
+}

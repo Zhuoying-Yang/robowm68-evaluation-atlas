@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RoboWM68 generated robot-video evaluation atlas combining human annotations with RoboWM, PAI, PDI, RBench and VideoCon-Physics results." />
+  <title>RoboWM68 Evaluation Atlas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="RoboWM68 Evaluation Atlas home">
+        <span class="brand-mark">R68</span>
+        <span>
+          <strong>Evaluation Atlas</strong>
+          <small>Robot world-model video analysis</small>
+        </span>
+      </a>
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab is-active" data-view="overview">Overview</button>
+        <button class="nav-tab" data-view="explorer">Video Explorer</button>
+        <button class="nav-tab" data-view="metrics">Metric Guide</button>
+      </nav>
+      <div class="topbar-right">
+        <span class="dataset-pill" id="dataset-pill">197 RoboWM68 cases</span>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view is-active" id="view-overview">
+        <div class="hero page-wrap">
+          <div class="hero-copy">
+            <div class="eyebrow">HUMAN + AUTOMATED EVALUATION</div>
+            <h1>One place to inspect every RoboWM68 generation and every score.</h1>
+            <p>
+              Compare <strong>LVP</strong>, <strong>Cosmos 2.5</strong>, and <strong>Cosmos 3 · seed101</strong>
+              using standardized human failure annotations plus RoboWM, PAI, PDI, RBench, and VideoCon-Physics.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" data-go="explorer">Browse all videos</button>
+              <button class="secondary-button" data-go="metrics">Understand metrics</button>
+            </div>
+          </div>
+          <div class="hero-summary" id="hero-summary"></div>
+        </div>
+
+        <div class="page-wrap overview-stack">
+          <section>
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">MODEL SNAPSHOT</span>
+                <h2>At-a-glance comparison</h2>
+              </div>
+              <p>Human scores use 1.00 = fewer/no observed errors. Evaluator ranges are shown in their native scales.</p>
+            </div>
+            <div class="model-grid" id="model-grid"></div>
+          </section>
+
+          <section class="panel comparison-panel">
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">CROSS-EVALUATOR VIEW</span>
+                <h2>Comparison matrix</h2>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="comparison-table" id="comparison-table"></table>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">ALL BENCHMARK SUBSCORES</span>
+                <h2>Evaluator breakdown by model</h2>
+              </div>
+              <p>Every component is shown separately. Values are averaged over the available videos for that model; RoboWM stage rates use only cases where that stage applies.</p>
+            </div>
+            <div class="benchmark-breakdown" id="benchmark-breakdown"></div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">HUMAN FAILURE TAXONOMY</span>
+                <h2>Error prevalence by model</h2>
+              </div>
+              <p>Fraction of annotated videos in which each binary subtype was observed.</p>
+            </div>
+            <div class="error-grid" id="error-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-explorer">
+        <div class="explorer-layout page-wrap wide">
+          <aside class="filters-panel panel">
+            <div class="filters-header">
+              <div>
+                <span class="eyebrow">FILTERS</span>
+                <h2>Video Explorer</h2>
+              </div>
+              <button class="text-button" id="reset-filters">Reset</button>
+            </div>
+
+            <label class="field">
+              <span>Search</span>
+              <input id="search-input" type="search" placeholder="ID, task, prompt, description…" />
+            </label>
+
+            <div class="field">
+              <span>Model</span>
+              <div class="segmented" id="model-filter">
+                <button class="is-active" data-model="all">All</button>
+                <button data-model="LVP">LVP</button>
+                <button data-model="Cosmos2.5">Cosmos 2.5</button>
+                <button data-model="Cosmos3 seed101">Cosmos 3</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Task</span>
+              <select id="task-filter"><option value="all">All tasks</option></select>
+            </label>
+
+            <label class="field">
+              <span>Human task outcome</span>
+              <select id="outcome-filter">
+                <option value="all">All outcomes</option>
+                <option value="Success">Success</option>
+                <option value="Partial success">Partial success</option>
+                <option value="Failure">Failure</option>
+                <option value="missing">Not annotated</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Execution impact</span>
+              <select id="execution-filter">
+                <option value="all">Any</option>
+                <option value="Yes">Affects execution</option>
+                <option value="No">Does not affect execution</option>
+                <option value="Possibly">Possibly</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Error subtype</span>
+              <select id="error-filter"><option value="all">Any subtype</option></select>
+            </label>
+
+            <label class="field">
+              <span>Sort by</span>
+              <select id="sort-filter">
+                <option value="id">Video ID</option>
+                <option value="human-task-asc">Human task score · low first</option>
+                <option value="human-geometry-asc">Human geometry score · low first</option>
+                <option value="pdi-desc">PDI score · high first</option>
+                <option value="rbench-physical-asc">RBench physical · low first</option>
+              </select>
+            </label>
+
+            <div class="filter-note">
+              <strong>Tip</strong>
+              <p>Use a low human score or high PDI score to quickly surface failure cases.</p>
+            </div>
+          </aside>
+
+          <div class="explorer-content">
+            <div class="explorer-toolbar">
+              <div>
+                <span class="eyebrow">ROBO WM 68</span>
+                <h1>Generated video cases</h1>
+                <p id="results-caption">Loading…</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="dot good"></i> higher is better</span>
+                <span><i class="dot inverse"></i> PDI: lower is better</span>
+              </div>
+            </div>
+            <div class="video-grid" id="video-grid"></div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-metrics">
+        <div class="page-wrap metric-page">
+          <div class="metric-intro">
+            <span class="eyebrow">HOW TO READ THE SITE</span>
+            <h1>Metric guide</h1>
+            <p>Every detail page keeps raw evaluator values visible so the original scale and direction are not hidden by one combined score.</p>
+          </div>
+          <div class="metric-guide-grid" id="metric-guide-grid"></div>
+          <section class="panel taxonomy-panel">
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">HUMAN LABELS</span>
+                <h2>Standardized failure taxonomy</h2>
+              </div>
+            </div>
+            <div class="taxonomy-grid" id="taxonomy-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="detail-dialog" id="detail-dialog">
+    <div class="detail-shell">
+      <button class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+
+  <template id="score-bar-template">
+    <div class="score-row">
+      <div class="score-label"><span></span><strong></strong></div>
+      <div class="score-track"><i></i></div>
+    </div>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "generated_on": "2026-08-15",
+  "included_datasets": {
+    "LVP": 68,
+    "Cosmos2.5": 61,
+    "Cosmos3 seed101": 68
+  },
+  "sources": {
+    "human_annotations": "source_data/All_models_annotation_total.xlsx :: All Annotations",
+    "robowm_lvp": "source_data/LVP_RoboWM.xlsx :: secondrun_metrics_68_rows",
+    "robowm_cosmos3_seed101": "source_data/cosmos3_RoboWM.csv",
+    "robowm_cosmos2.5": "source_data/Cosmos2.5_RoboWM.csv",
+    "pai": "source_data/PAI_all_models.xlsx :: PAI Per-Video",
+    "pdi": "source_data/PDI_all_models.xlsx :: PDI Clean Results",
+    "rbench_videocon": "source_data/Rbench+VideoConPhy_all_models.xlsx :: Clean Results; LVP filtered to Subset=RoboWM68"
+  },
+  "id_alignment": "All evaluator rows are aligned by the numeric RoboWM68 case index extracted from each file's video identifier. RoboWM stage files are aligned by task + episode; this preserves the seven missing Cosmos 2.5 generations (indices 19, 20, 48–52) without shifting later cases."
+}
